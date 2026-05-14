@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: oklch(0.135 0.020 60);
+  --bg-elev: oklch(0.175 0.025 60);
+  --bg-card: oklch(0.205 0.028 60);
+  --cream: oklch(0.945 0.038 75);
+  --cream-mute: oklch(0.78 0.045 70);
+  --cream-dim: oklch(0.58 0.035 65);
+  --rule: oklch(0.30 0.025 60);
+  --rule-bright: oklch(0.45 0.030 65);
+  --amber: oklch(0.80 0.165 75);
+  --amber-deep: oklch(0.65 0.165 60);
+  --brass: oklch(0.72 0.115 80);
+  --warn: oklch(0.62 0.18 35);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-bg-card: var(--bg-card);
+  --color-cream: var(--cream);
+  --color-cream-mute: var(--cream-mute);
+  --color-cream-dim: var(--cream-dim);
+  --color-rule: var(--rule);
+  --color-rule-bright: var(--rule-bright);
+  --color-amber: var(--amber);
+  --color-amber-deep: var(--amber-deep);
+  --color-brass: var(--brass);
+  --color-warn: var(--warn);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg) !important;
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg) !important;
+  color: var(--cream);
+  font-family: var(--font-body), system-ui, sans-serif;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    oklch(0 0 0 / 0.10) 2px,
+    oklch(0 0 0 / 0.10) 3px
+  );
+  pointer-events: none;
+  z-index: 60;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--bg);
+}
+
+@keyframes hazard-march {
+  0% { background-position: 0 0; }
+  100% { background-position: 56px 0; }
+}
+
+.hazard-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--amber),
+    var(--amber) 14px,
+    var(--bg) 14px,
+    var(--bg) 28px
+  );
+  animation: hazard-march 8s linear infinite;
+}
+
+@keyframes blip {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.blip { animation: blip 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hazard-stripes { animation: none; }
+  .blip { animation: none; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
